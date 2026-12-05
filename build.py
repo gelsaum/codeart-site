@@ -116,14 +116,14 @@ def booking_preview(interactive=False):
     return f'''<div class="booking app-frame{" booking-interactive" if interactive else ""}" data-visual role="group" aria-label="Exemplo de integração entre VectorFlow e Urutau ERP">
       <div class="booking-caption"><span>VectorFlow + Urutau ERP</span><span>Demonstração ilustrativa</span></div>
       <div class="booking-body">
-        <div class="conversation">
-          <h2>Conversa no WhatsApp</h2>
+        <div class="conversation" role="group" aria-labelledby="conversation-title">
+          <p class="preview-title" id="conversation-title">Conversa no WhatsApp</p>
           <div class="message"><div><b>Marina</b><time datetime="09:20">09:20</time></div><p>Tem horário amanhã à tarde?</p></div>
           <div class="message reply"><div><b>VectorFlow</b><time datetime="09:20">09:20</time></div><p>Tenho 14h ou 16h. Qual funciona para você?</p></div>
           <div class="message reply"><div><b>VectorFlow</b><time datetime="09:21">09:21</time></div><p data-reply role="status">Confirmado para amanhã às 14h.</p></div>
         </div>
-        <div class="schedule">
-          <h2>Agenda Urutau</h2>
+        <div class="schedule" role="group" aria-labelledby="schedule-title">
+          <p class="preview-title" id="schedule-title">Agenda Urutau</p>
           <p class="schedule-day">Amanhã</p>
           <div class="appointment is-booked" data-slot="14:00"><time datetime="14:00">14:00</time><span>Marina · Confirmada</span></div>
           <div class="appointment" data-slot="16:00"><time datetime="16:00">16:00</time><span>Disponível</span></div>

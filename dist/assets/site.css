@@ -16,7 +16,7 @@
   --paper: #eef0f3;
   --white: #fff;
   --ink: #131c2d;
-  --secondary: #465267;
+  --secondary: #394459;
   --muted: #596579;
   --surface: #e2e5ea;
   --rule: #d6dee9;
@@ -78,7 +78,7 @@ nav a:hover, nav a[aria-current] { color: var(--accent); text-decoration: underl
 .booking-caption span + span { color: #c9d5e8; }
 .booking-body { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 8px; padding: 0 8px 8px; color: var(--ink); }
 .conversation, .schedule { padding: 16px; border-radius: 8px; background: var(--white); min-width: 0; }
-.booking-body h2 { margin-bottom: 16px; font-size: 1rem; font-weight: 600; line-height: 1.35; letter-spacing: normal; }
+.preview-title { margin-bottom: 16px; font-weight: 600; line-height: 1.35; }
 .message { margin-block: 8px; padding: 8px; border-radius: 8px; background: var(--paper); }
 .message.reply { margin-inline-start: 12px; background: var(--surface); }
 .message:last-child { margin-bottom: 0; }
@@ -192,7 +192,7 @@ nav a:hover, nav a[aria-current] { color: var(--accent); text-decoration: underl
 @media (max-width: 440px) {
   .frame { width: calc(100% - 32px); }
   .booking-body { grid-template-columns: 1fr; }
-  .booking-body h2 { margin-bottom: 8px; }
+  .preview-title { margin-bottom: 8px; }
   .product-preview :is(th, td) { padding: 8px; }
   .message.reply { margin-inline-start: 16px; }
 }
