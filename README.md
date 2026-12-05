@@ -4,6 +4,8 @@ O site está em `dist/`, pronto para abrir localmente ou servir como site estát
 
 A revisão visual do site usou a skill [Unslop](https://github.com/heydamir/unslop), criada por Damir Sokolovsky e licenciada sob CC BY 4.0.
 
+A revisão seguinte usou [Taste Skill](https://github.com/Leonxlnx/taste-skill) para a paleta, a tipografia, as demonstrações em HTML e a revisão em navegador. A simulação da página inicial usa dados fictícios e funciona no navegador, sem chamar as APIs dos produtos.
+
 ## Projetos analisados
 
 | Repositório | Página | Base usada para descrever o produto |
