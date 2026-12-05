@@ -2,6 +2,8 @@
 
 O site está em `dist/`, pronto para abrir localmente ou servir como site estático. Abra `dist/index.html` para navegar.
 
+A revisão visual do site usou a skill [Unslop](https://github.com/heydamir/unslop), criada por Damir Sokolovsky e licenciada sob CC BY 4.0.
+
 ## Projetos analisados
 
 | Repositório | Página | Base usada para descrever o produto |

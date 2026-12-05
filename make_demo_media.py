@@ -11,50 +11,51 @@ from build import DIST, PRODUCTS
 
 SIZE = (960, 540)
 FONTS = Path(os.environ.get('WINDIR', 'C:/Windows')) / 'Fonts'
-ACCENTS = dict(coral='#ffad9f', lilac='#c6afff', mint='#a8e9cd', sun='#f6d695')
+INK = '#131c2d'
+MUTED = '#465267'
+DARK = '#172440'
+SURFACE = '#eaf0f7'
+RULE = '#d6dee9'
+ACCENT = '#2047b2'
 
 
-def write(draw, position, value, size=22, color='#f7f3fd', bold=False):
+def write(draw, position, value, size=22, color=INK, bold=False):
     face = 'segoeuib.ttf' if bold else 'segoeui.ttf'
     font = ImageFont.truetype(str(FONTS / face), size)
     draw.text(position, value, font=font, fill=color)
 
 
 def screen(product):
-    accent = ACCENTS[product['accent']]
     title, *rows = product['screen']
-    image = Image.new('RGB', SIZE, '#181322')
+    image = Image.new('RGB', SIZE, DARK)
     draw = ImageDraw.Draw(image)
-    draw.rounded_rectangle((36, 34, 924, 506), radius=20, fill='#231b32', outline='#4b3e5d', width=2)
-    draw.line((36, 101, 924, 101), fill='#4b3e5d', width=2)
-    draw.rounded_rectangle((62, 54, 96, 85), radius=8, outline=accent, width=2)
-    draw.line((71, 69, 78, 76, 88, 62), fill=accent, width=2)
-    write(draw, (111, 54), product['name'], size=22, bold=True)
-    write(draw, (723, 57), 'EXEMPLO ILUSTRATIVO', size=15, color=accent, bold=True)
+    draw.rounded_rectangle((36, 32, 924, 508), radius=20, fill='#ffffff')
+    draw.line((36, 100, 924, 100), fill=RULE, width=2)
+    write(draw, (64, 52), product['name'], size=24, bold=True)
+    write(draw, (720, 56), 'Exemplo ilustrativo', size=18, color=MUTED)
     write(draw, (63, 126), title, size=36, bold=True)
     for i, (kind, label, status) in enumerate(rows):
         y = 212 + i * 83
-        draw.rounded_rectangle((63, y, 897, y + 66), radius=9, fill='#30253f')
+        draw.rounded_rectangle((64, y, 896, y + 64), radius=8, fill=SURFACE)
         write(draw, (82, y + 17), kind, bold=True)
-        write(draw, (309, y + 17), label, color='#e1d7e9')
-        write(draw, (713, y + 17), status, size=20, color=accent)
+        write(draw, (309, y + 17), label, color=MUTED)
+        write(draw, (713, y + 17), status, size=20, color=ACCENT)
     return image
 
 
 def video_card(product, active):
-    accent = ACCENTS[product['accent']]
-    image = Image.new('RGB', SIZE, '#1d1729')
+    image = Image.new('RGB', SIZE, DARK)
     draw = ImageDraw.Draw(image)
-    write(draw, (50, 38), product['name'], size=33, bold=True)
-    write(draw, (674, 52), 'DEMONSTRAÇÃO ILUSTRATIVA', size=15, color=accent, bold=True)
-    draw.line((50, 101, 910, 101), fill='#4b3e5d', width=2)
+    write(draw, (48, 36), product['name'], size=32, color='#ffffff', bold=True)
+    write(draw, (688, 48), 'Demonstração ilustrativa', size=18, color='#c9d5e8')
+    draw.line((48, 100, 912, 100), fill='#596985', width=2)
     for i, step in enumerate(product['steps']):
         y = 151 + i * 101
         on = i == active
-        draw.rounded_rectangle((50, y, 910, y + 74), radius=11, fill='#372b48' if on else '#262033',
-                               outline=accent if on else '#463951', width=2)
-        write(draw, (71, y + 19), f'{i + 1}.', size=24, color=accent, bold=True)
-        write(draw, (118, y + 19), step, size=25, color='#f7f3fd' if on else '#c3bacc', bold=on)
+        draw.rounded_rectangle((48, y, 912, y + 72), radius=8,
+                               fill='#ffffff' if on else '#243657')
+        write(draw, (72, y + 18), f'{i + 1}.', size=24, color=ACCENT if on else '#c9d5e8', bold=True)
+        write(draw, (116, y + 18), step, size=24, color=INK if on else '#e5ecf8', bold=on)
     return image
 
 

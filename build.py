@@ -5,8 +5,8 @@ ROOT = Path(__file__).resolve().parent
 DIST = ROOT / 'dist'
 
 PRODUCTS = [
-    dict(slug='pedido', name='Pedido', category='Restaurantes', accent='coral', icon='▤',
-         headline='Do cardápio à cozinha, no mesmo fluxo.',
+    dict(slug='pedido', name='Pedido', category='Restaurantes',
+         headline='Cardápio digital e pedidos para restaurantes',
          intro='Cardápio digital e gestão de pedidos para restaurantes que atendem no salão, por delivery e para retirada.',
          features=[('Cardápio digital', 'Organize categorias, produtos, sabores e promoções para o cliente montar o pedido.'),
                    ('Pedidos na mesa', 'O cliente escaneia o QR da mesa para abrir o cardápio. A equipe também pode lançar pedidos pelo painel de garçom.'),
@@ -15,8 +15,8 @@ PRODUCTS = [
          screen=('Painel de pedidos', ['Mesa 04', 'Pizza margherita', 'Em preparo'], ['Delivery', 'Pizza calabresa', 'Aguardando'], ['Retirada', 'Combo da casa', 'Pronto']),
          photo='Exemplo de um painel com pedidos de mesa, delivery e retirada.',
          video='Do cardápio digital ao acompanhamento do preparo.'),
-    dict(slug='sifen-api', name='SIFEN API', category='Faturamento eletrônico', accent='lilac', icon='◇',
-         headline='Faturamento eletrônico integrado ao seu sistema.',
+    dict(slug='sifen-api', name='SIFEN API', category='Faturamento eletrônico',
+         headline='Emissão de documentos eletrônicos no Paraguai',
          intro='API para gerar, assinar, enviar e consultar documentos eletrônicos no SIFEN do Paraguai, com painel para acompanhar as emissões.',
          features=[('Geração e assinatura', 'Gere o XML do documento eletrônico e aplique a assinatura digital antes do envio.'),
                    ('Envio e consulta', 'Envie o documento ao SIFEN e consulte o retorno pelo painel ou pela API REST.'),
@@ -25,8 +25,8 @@ PRODUCTS = [
          screen=('Documentos eletrônicos', ['DE 000127', 'Factura electrónica', 'Aprovado'], ['DE 000128', 'Factura electrónica', 'Em consulta'], ['DE 000129', 'Factura electrónica', 'Em preparo']),
          photo='Exemplo de uma lista de documentos e seus estados de processamento.',
          video='Da geração do documento à consulta do retorno e do PDF.'),
-    dict(slug='urutau-erp', name='Urutau ERP', category='Gestão empresarial', accent='mint', icon='▥',
-         headline='Veja compras, vendas, estoque e finanças no mesmo ERP.',
+    dict(slug='urutau-erp', name='Urutau ERP', category='Gestão empresarial',
+         headline='Compras, vendas, estoque e finanças no mesmo ERP',
          intro='Sistema de gestão que reúne áreas da operação e dá à equipe visibilidade sobre as movimentações do negócio.',
          features=[('Compras e vendas', 'Acompanhe os processos comerciais e os registros de entrada e saída de mercadorias.'),
                    ('Estoque', 'Consulte saldos e movimentações e acompanhe transferências de mercadoria.'),
@@ -35,8 +35,8 @@ PRODUCTS = [
          screen=('Movimentações de estoque', ['Entrada', 'Caixa de insumos', '+ 24 un.'], ['Transferência', 'Filial Centro', '− 8 un.'], ['Venda', 'Pedido 0028', '− 4 un.']),
          photo='Exemplo de uma visão de entradas, transferências e vendas.',
          video='Como uma compra aparece no estoque e nos demais módulos.'),
-    dict(slug='vectorflow', name='VectorFlow', category='IA e atendimento', accent='sun', icon='≋',
-         headline='Agende pelo WhatsApp com apoio de IA.',
+    dict(slug='vectorflow', name='VectorFlow', category='Atendimento e agenda',
+         headline='Agendamento pelo WhatsApp com IA',
          intro='Assistente em português e espanhol que entende mensagens e consulta a agenda do Urutau ERP para organizar reservas.',
          features=[('Texto, áudio e imagem', 'O assistente interpreta diferentes formatos de mensagem. Os recursos disponíveis dependem do modelo de IA configurado.'),
                    ('Agenda integrada', 'Consulte horários disponíveis e registre, reagende ou cancele reservas no Urutau.'),
@@ -61,16 +61,16 @@ def layout(title, description, depth, content, active=None):
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="{escape(description, quote=True)}">
-  <meta name="theme-color" content="#151121">
+  <meta name="theme-color" content="#f5f7fa">
   <title>{escape(title)}</title>
-  <link rel="stylesheet" href="{root}assets/site.css">
+  <link rel="stylesheet" href="{root}assets/site.css?v=2">
 </head>
 <body>
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
   <header class="site-header">
     <div class="frame header-inner">
       <a class="wordmark" href="{root}index.html" aria-label="Codeart, início"><span class="brand-symbol" aria-hidden="true"><i></i><i></i></span>codeart<span class="brand-period">.</span></a>
-      <nav aria-label="Menu principal"><a href="{root}index.html#sobre">Sobre</a><a class="nav-button" href="{root}index.html#solucoes">Soluções</a></nav>
+      <nav aria-label="Menu principal"><a href="{root}index.html#solucoes">Soluções</a><a href="{root}index.html#sobre">Sobre a Codeart</a></nav>
     </div>
   </header>
   {content}
@@ -84,12 +84,33 @@ def layout(title, description, depth, content, active=None):
 </html>'''
 
 
-def card(product):
-    return f'''<a class="solution-card {product['accent']}" href="{product['slug']}/index.html">
-      <div class="card-top"><span class="icon" aria-hidden="true">{product['icon']}</span><span class="category">{product['category']}</span></div>
-      <div><h3>{product['name']}</h3><p>{product['intro']}</p></div>
-      <span class="card-link">Conhecer solução</span>
-    </a>'''
+def solution_row(product):
+    return f'''<li><a class="solution-row" href="{product['slug']}/index.html">
+      <span class="solution-category">{product['category']}</span>
+      <h3>{product['name']}</h3>
+      <p>{product['intro']}</p>
+    </a></li>'''
+
+
+def booking_preview():
+    return '''<figure class="booking">
+      <figcaption class="booking-caption"><span>VectorFlow + Urutau ERP</span><span>Exemplo de integração</span></figcaption>
+      <div class="booking-body">
+        <div class="conversation">
+          <h2>Conversa no WhatsApp</h2>
+          <div class="message"><div><b>Marina</b><time datetime="09:20">09:20</time></div><p>Tem horário amanhã à tarde?</p></div>
+          <div class="message reply"><div><b>VectorFlow</b><time datetime="09:20">09:20</time></div><p>Tenho 14h ou 16h. Qual funciona para você?</p></div>
+          <div class="message"><div><b>Marina</b><time datetime="09:21">09:21</time></div><p>Pode ser às 14h.</p></div>
+          <div class="message reply"><div><b>VectorFlow</b><time datetime="09:21">09:21</time></div><p>Confirmado para amanhã às 14h.</p></div>
+        </div>
+        <div class="schedule">
+          <h2>Agenda Urutau</h2>
+          <p class="schedule-day">Amanhã</p>
+          <div class="appointment"><time datetime="14:00">14:00</time><span>Marina</span><span class="confirmed">Confirmada</span></div>
+          <div class="appointment"><time datetime="16:00">16:00</time><span>Horário disponível</span></div>
+        </div>
+      </div>
+    </figure>'''
 
 
 def home():
@@ -97,20 +118,19 @@ def home():
   <section class="hero">
     <div class="frame hero-inner">
       <div class="hero-copy">
-        <p class="eyebrow"><span></span> Software para empresas</p>
-        <h1>Tecnologia para a sua <em>operação.</em></h1>
-        <p class="lede">Da chegada de um pedido ao faturamento, da gestão do estoque ao agendamento pelo WhatsApp. Conheça as soluções da Codeart.</p>
-        <a class="button" href="#solucoes">Explorar soluções</a>
+        <h1>Software para vendas, gestão e atendimento</h1>
+        <p class="lede">Receba pedidos, acompanhe o estoque, emita documentos eletrônicos e marque horários pelo WhatsApp com as soluções da Codeart.</p>
+        <div class="hero-actions"><a class="button" href="#solucoes">Conhecer as soluções</a><a class="text-link" href="vectorflow/index.html#demonstracao">Ver o agendamento</a></div>
       </div>
-      <div class="hero-art" aria-hidden="true"><img src="assets/hero.webp" alt="" width="1440" height="960" fetchpriority="high"></div>
+      {booking_preview()}
     </div>
   </section>
   <section class="frame solutions" id="solucoes" aria-labelledby="solucoes-titulo">
-    <div class="section-heading"><div><p class="eyebrow"><span></span> Nosso portfólio</p><h2 id="solucoes-titulo">Soluções Codeart</h2></div><p>Veja como cada produto se encaixa na rotina da sua empresa.</p></div>
-    <div class="solution-grid">{''.join(map(card, PRODUCTS))}</div>
+    <div class="section-heading"><h2 id="solucoes-titulo">Soluções Codeart</h2></div>
+    <ul class="solution-list">{''.join(map(solution_row, PRODUCTS))}</ul>
   </section>
   <section class="about" id="sobre" aria-labelledby="sobre-titulo">
-    <div class="frame about-inner"><div><p class="eyebrow"><span></span> Sobre a Codeart</p><h2 id="sobre-titulo">Do atendimento à gestão.</h2></div><div><p>Criamos software para as tarefas que movem um negócio todos os dias. O portfólio cobre o atendimento ao cliente, o registro das operações e a integração entre sistemas.</p><p>Na prática, o VectorFlow consulta a agenda do Urutau ERP para oferecer horários e registrar reservas durante uma conversa no WhatsApp.</p><a class="text-link" href="vectorflow/index.html">Ver como funciona o agendamento</a></div></div>
+    <div class="frame about-inner"><h2 id="sobre-titulo">Sobre a Codeart</h2><div><p>Desenvolvemos software para o atendimento e a gestão de empresas. Trabalhamos com sistemas para restaurantes, gestão empresarial e faturamento eletrônico no Paraguai.</p><p>Também integramos produtos entre si. O VectorFlow, por exemplo, consulta a agenda do Urutau ERP e registra reservas durante a conversa no WhatsApp.</p><a class="text-link" href="urutau-erp/index.html">Conhecer o Urutau ERP</a></div></div>
   </section>
 </main>'''
     return layout('Codeart | Software para empresas', 'Conheça Pedido, SIFEN API, Urutau ERP e VectorFlow, as soluções da Codeart.', 0, body)
@@ -124,19 +144,19 @@ def detail(p):
     related = ' <span aria-hidden="true">·</span> '.join(
         f'<a href="../{item["slug"]}/index.html">{item["name"]}</a>' for item in PRODUCTS if item['slug'] != slug
     )
-    body = f'''<main id="conteudo" class="product {p['accent']}">
+    body = f'''<main id="conteudo" class="product">
   <section class="product-hero">
     <div class="frame">
       <a class="back-link" href="../index.html#solucoes">Todas as soluções</a>
       <div class="product-hero-inner">
-        <div><p class="eyebrow"><span></span> {p['category']}</p><h1>{p['name']}</h1><p class="product-headline">{p['headline']}</p><p class="lede">{p['intro']}</p><a class="button" href="#demonstracao">Ver demonstração</a></div>
+        <div><p class="product-name">{p['name']}</p><h1>{p['headline']}</h1><p class="lede">{p['intro']}</p><div class="hero-actions"><a class="button" href="#demonstracao">Ver demonstração</a></div></div>
         <figure class="product-visual"><img src="{media}.webp" alt="{p['photo']}" width="960" height="540"><figcaption>Exemplo ilustrativo</figcaption></figure>
       </div>
     </div>
   </section>
   <section class="frame features" aria-labelledby="recursos-titulo"><h2 id="recursos-titulo">O que faz</h2><div class="feature-grid">{features}</div></section>
   <section class="demo" id="demonstracao" aria-labelledby="demo-titulo">
-    <div class="frame"><div class="section-heading"><div><p class="eyebrow"><span></span> Demonstração ilustrativa</p><h2 id="demo-titulo">Veja o fluxo na prática</h2></div><p>{p['video']}</p></div>
+    <div class="frame"><div class="section-heading"><h2 id="demo-titulo">Como funciona</h2><p>{p['video']}</p></div>
       <div class="demo-grid"><figure><a class="gallery-image" href="{media}.webp"><img src="{media}.webp" alt="{p['photo']}" width="960" height="540" loading="lazy"></a><figcaption><a class="text-link" href="{media}.webp">Ampliar imagem do exemplo</a></figcaption></figure>
       <figure><video controls playsinline preload="none" poster="{media}-video.webp" aria-label="{p['video']}"><source src="{media}.mp4" type="video/mp4">Seu navegador pode <a href="{media}.mp4">baixar o vídeo</a>.</video><figcaption>Vídeo ilustrativo sem áudio</figcaption></figure></div>
       <ol class="steps" aria-label="Etapas mostradas no vídeo">{steps}</ol>
