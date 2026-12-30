@@ -1,5 +1,5 @@
 (() => {
-  const STATUS_URL = window.CODEART_SIFEN_STATUS_URL || "https://status.codeart.com.py/api/public/sifen-status";
+  const STATUS_URL = window.CODEART_SIFEN_STATUS_URL || "/api/public/sifen-status";
   const DNIT_URL = "https://semaforo-sifen.dnit.gov.py/semaforo/";
 
   const SERVICE_ORDER = [
@@ -38,7 +38,7 @@
         downTitle: "SIFEN com instabilidade detectada",
         downSub: "Falha nas sondas diretas em sifen.set.gov.py ou nos envios do ArteFact.",
         fallbackTitle: "Monitoramento independente CodeArt · SIFEN",
-        fallbackSub: "Suba o serviço standalone sifen-monitor/server.js (status.codeart.com.py) para exibir sondas diretas de sifen.set.gov.py.",
+        fallbackSub: "Suba o serviço sifen-monitor (Docker Compose / Coolify) para ativar /api/public/sifen-status com sondas diretas em sifen.set.gov.py.",
       },
       telemetry: {
         title: "O que vemos nos envios reais do ArteFact",
@@ -58,10 +58,10 @@
         bannerDownTitle: "Instabilidade ou queda no SIFEN",
         bannerDownSub: "Nossas sondas diretas ou envios reais detectaram falha em sifen.set.gov.py. Recomendamos envio em lote ou reenvio dentro do prazo de 72h.",
         bannerFallbackTitle: "Monitor independente aguardando ativação",
-        bannerFallbackSub: "O serviço standalone sifen-monitor/server.js ainda não está respondendo em status.codeart.com.py. Ele sonda os 6 web services de sifen.set.gov.py sem depender do Semáforo da DNIT e sem alterar o ArteFact.",
+        bannerFallbackSub: "O endpoint /api/public/sifen-status (serviço sifen-monitor) ainda não está respondendo neste domínio. Ele sonda os 6 web services de sifen.set.gov.py sem depender do Semáforo da DNIT e sem alterar o ArteFact.",
         updatedPrefix: "Atualizado às",
         paraguayTime: "hora do Paraguai",
-        pendingSync: "Aguardando status.codeart.com.py",
+        pendingSync: "Aguardando /api/public/sifen-status",
         sourceMonitor: "Monitor CodeArt",
         sourcePending: "Pendente na API",
         statusOk: "Normal",
@@ -71,7 +71,7 @@
         latencyLabel: "Latência",
         uptimeLabel: "Disp. 90d",
         noIncidents: "Nenhum incidente registrado pelo monitor nos últimos 90 dias.",
-        fallbackIncidents: "Assim que o serviço sifen-monitor/server.js estiver rodando em status.codeart.com.py, as quedas detectadas aparecerão aqui automaticamente.",
+        fallbackIncidents: "Assim que o serviço sifen-monitor estiver ativo em /api/public/sifen-status, as quedas detectadas aparecerão aqui automaticamente.",
         dnitRefLabel: "Referência externa opcional: Semáforo DNIT",
         ongoing: "Em andamento",
         durationPrefix: "Duração",
@@ -106,7 +106,7 @@
         downTitle: "SIFEN con inestabilidad detectada",
         downSub: "Falla en las sondas directas de sifen.set.gov.py o en los envíos de ArteFact.",
         fallbackTitle: "Monitoreo independiente CodeArt · SIFEN",
-        fallbackSub: "Levantá el servicio standalone sifen-monitor/server.js (status.codeart.com.py) para ver sondas directas de sifen.set.gov.py.",
+        fallbackSub: "Levantá el servicio sifen-monitor (Docker Compose / Coolify) para activar /api/public/sifen-status con sondas directas en sifen.set.gov.py.",
       },
       telemetry: {
         title: "Lo que vemos al enviar facturas en ArteFact",
@@ -126,10 +126,10 @@
         bannerDownTitle: "Inestabilidad o caída en SIFEN",
         bannerDownSub: "Nuestras sondas directas o envíos reales detectaron fallas en sifen.set.gov.py. Recomendamos envío por lotes o reintentar dentro del plazo de 72 h.",
         bannerFallbackTitle: "Monitor independiente esperando activación",
-        bannerFallbackSub: "El servicio standalone sifen-monitor/server.js todavía no responde en status.codeart.com.py. Sondea los 6 servicios web de sifen.set.gov.py sin depender del Semáforo de la DNIT y sin tocar ArteFact.",
+        bannerFallbackSub: "El endpoint /api/public/sifen-status (servicio sifen-monitor) todavía no responde en este dominio. Sondea los 6 servicios web de sifen.set.gov.py sin depender del Semáforo de la DNIT y sin tocar ArteFact.",
         updatedPrefix: "Actualizado a las",
         paraguayTime: "hora de Paraguay",
-        pendingSync: "Esperando status.codeart.com.py",
+        pendingSync: "Esperando /api/public/sifen-status",
         sourceMonitor: "Monitor CodeArt",
         sourcePending: "Pendiente en API",
         statusOk: "Normal",
@@ -139,7 +139,7 @@
         latencyLabel: "Latencia",
         uptimeLabel: "Disp. 90d",
         noIncidents: "Sin incidentes registrados por el monitor en los últimos 90 días.",
-        fallbackIncidents: "Una vez que sifen-monitor/server.js esté corriendo en status.codeart.com.py, las caídas detectadas aparecerán aquí automáticamente.",
+        fallbackIncidents: "Una vez que el servicio sifen-monitor esté activo en /api/public/sifen-status, las caídas detectadas aparecerán aquí automáticamente.",
         dnitRefLabel: "Referencia externa opcional: Semáforo DNIT",
         ongoing: "En curso",
         durationPrefix: "Duración",

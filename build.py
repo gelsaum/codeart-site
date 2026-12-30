@@ -405,7 +405,7 @@ def layout(title, description, depth, content, active=None, page_key='home'):
     <div class="lightbox-body" data-lightbox-body></div>
   </dialog>
   <script src="{root}assets/i18n.js?v=3" defer></script>
-  <script src="{root}assets/sifen-status.js?v=3" defer></script>
+  <script src="{root}assets/sifen-status.js?v=4" defer></script>
   <script src="{root}assets/motion.js?v=5" defer></script>
 </body>
 </html>'''

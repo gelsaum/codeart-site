@@ -1,0 +1,29 @@
+services:
+  site:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    expose:
+      - "80"
+    depends_on:
+      - sifen-monitor
+    restart: unless-stopped
+
+  sifen-monitor:
+    build:
+      context: ./sifen-monitor
+      dockerfile: Dockerfile
+    expose:
+      - "3099"
+    environment:
+      - PORT=3099
+      - HOST=0.0.0.0
+      - HISTORY_FILE=/data/sifen-status-history.json
+      - PROBE_INTERVAL_MS=60000
+      - PROBE_TIMEOUT_MS=8000
+    volumes:
+      - sifen_history:/data
+    restart: unless-stopped
+
+volumes:
+  sifen_history:
