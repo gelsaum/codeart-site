@@ -1,60 +1,221 @@
 <!doctype html>
-<html lang="pt-BR" data-type="software" data-radius="soft" data-buttons="solid" data-motion="quiet">
+<html lang="es-PY" data-type="software" data-radius="soft" data-buttons="solid">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="API para gerar, assinar, enviar e consultar documentos eletrônicos no SIFEN do Paraguai, com painel para acompanhar as emissões.">
-  <meta name="theme-color" content="#eef0f3">
+  <meta name="description" content="API REST (OpenAPI 3.0) y panel ArteFact para generar, firmar, enviar y consultar documentos electrónicos en SIFEN de Paraguay.">
+  <meta name="theme-color" content="#0a0d14">
   <meta name="page-type" content="software">
   <meta name="site-kind" content="software">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="SIFEN API | Codeart">
-  <meta property="og:description" content="API para gerar, assinar, enviar e consultar documentos eletrônicos no SIFEN do Paraguai, com painel para acompanhar as emissões.">
-  <title>SIFEN API | Codeart</title>
+  <meta property="og:title" content="ArteFact · SIFEN API | CodeArt">
+  <meta property="og:description" content="API REST (OpenAPI 3.0) y panel ArteFact para generar, firmar, enviar y consultar documentos electrónicos en SIFEN de Paraguay.">
+  <title>ArteFact · SIFEN API | CodeArt</title>
   <link rel="icon" href="../assets/favicon.png" type="image/png">
-  <link rel="stylesheet" href="../assets/site.css?v=3">
+  <link rel="stylesheet" href="../assets/site.css?v=7">
+  <script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches){document.documentElement.classList.add('m-enter','has-motion');}</script>
 </head>
-<body>
-  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
-  <header class="site-header">
-    <div class="frame header-inner">
-      <a class="wordmark" href="../index.html" aria-label="Codeart, início"><span class="brand-symbol" aria-hidden="true"><i></i><i></i></span>codeart<span class="brand-period">.</span></a>
-      <nav aria-label="Menu principal"><a href="../index.html#solucoes">Soluções</a><a href="../index.html#sobre">Sobre a Codeart</a></nav>
+<body class="detail-page" data-page-key="sifen-api">
+  <header class="site-header nav">
+    <div class="frame wrap header-inner">
+      <a class="skip" href="#conteudo" data-i18n="skip">Ir al contenido</a>
+      <a class="wordmark" href="../index.html" aria-label="CodeArt"><svg class="brand-logo" viewBox="0 0 120 96" aria-hidden="true">
+      <path d="M40 16 L8 48 L40 80 L52 68 L32 48 L52 28 Z" fill="#ffffff"/>
+      <path d="M68 8 L36 88 L50 88 L82 8 Z" fill="#82d41a"/>
+      <path d="M84 16 L114 48 L84 80 L72 68 L92 48 L72 28 Z" fill="#ffffff"/>
+      <polygon points="82,40 90,48 82,56 74,48" fill="#82d41a"/>
+    </svg><span class="brand-text">CodeArt</span></a>
+      <nav aria-label="Menú principal">
+        <a href="../index.html#arquitetura" data-i18n="nav.arch">Arquitectura</a>
+        <a href="../index.html#solucoes" data-i18n="nav.solutions">Soluciones</a>
+        <a href="../index.html#catalogo" data-i18n="nav.catalog">Catálogo</a>
+        <a href="../index.html#sobre" data-i18n="nav.services">Servicios</a>
+      </nav>
+      <div class="header-controls">
+        <a class="sifen-pill" href="../estado-sifen/index.html" data-sifen-badge title="Estado de SIFEN">
+          <span class="sifen-dot is-fallback" aria-hidden="true"></span>
+          <span class="sifen-pill-label">Estado SIFEN</span>
+        </a>
+        <div class="lang-switch" role="group" aria-label="Idioma">
+          <button type="button" class="lang-btn" data-lang-btn="es" aria-pressed="true">ES</button>
+          <button type="button" class="lang-btn" data-lang-btn="pt" aria-pressed="false">PT</button>
+        </div>
+      </div>
     </div>
+    <div class="scroll-progress" aria-hidden="true"></div>
   </header>
   <main id="conteudo" class="product">
   <section class="product-hero" data-enter>
     <div class="frame">
-      <a class="back-link" href="../index.html#solucoes">Todas as soluções</a>
+      <a class="back-link" href="../index.html#catalogo" data-i18n="detail.back">Volver al catálogo</a>
       <div class="product-hero-inner">
-        <div><p class="product-name">SIFEN API</p><h1>Emissão de documentos eletrônicos no Paraguai</h1><p class="lede">API para gerar, assinar, enviar e consultar documentos eletrônicos no SIFEN do Paraguai, com painel para acompanhar as emissões.</p><div class="hero-actions"><a class="button" href="#demonstracao">Ver demonstração</a></div></div>
-        <div class="product-preview app-frame" data-visual>
-      <div class="booking-caption"><span>SIFEN API</span><span>Demonstração ilustrativa</span></div>
+        <div class="hero-copy"><p class="product-name">ArteFact · SIFEN API</p><h1 data-i18n="p.sifen.headline">Emisión de documentos electrónicos en Paraguay</h1><p class="lede" data-i18n="p.sifen.intro">API REST (OpenAPI 3.0) y panel ArteFact para generar, firmar, enviar y consultar documentos electrónicos en SIFEN de Paraguay.</p><div class="hero-actions"><a class="button" href="https://de.codeart.com.py/api-docs/" target="_blank" rel="noopener noreferrer"><span data-i18n="p.sifen.demoLabel">Ver documentación de la API</span> <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5h5v5M10 14 19 5M19 14v5H5V5h5"/></svg></a><a class="text-link" href="#demonstracao" data-i18n="detail.demo.screens">Ver pantallas y demostración</a></div><div class="sifen-inline-card" data-sifen-widget>
+          <div class="sifen-inline-meta">
+            <span class="sifen-inline-head"><span class="sifen-dot is-fallback" aria-hidden="true"></span><span data-sifen-widget-title>Monitoreo independiente CodeArt · SIFEN</span></span>
+            <p class="sifen-inline-sub" data-sifen-widget-sub>Consultando respuesta directa de sifen.set.gov.py...</p>
+          </div>
+          <div class="sifen-inline-actions">
+            <a class="button" href="../estado-sifen/index.html"><span data-i18n="detail.sifen.statusBtn">Ver Estado de SIFEN</span> <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+          </div>
+        </div></div>
+        <div class="product-preview app-frame spotlight" data-visual>
+      <div class="booking-caption"><span>ArteFact · SIFEN API</span><span data-i18n="detail.preview.demo">Demostración ilustrativa</span></div>
       <table>
-        <caption>Documentos eletrônicos</caption>
-        <thead><tr><th scope="col">Documento</th><th scope="col">Tipo</th><th scope="col">Retorno</th></tr></thead>
-        <tbody><tr><th scope="row">DE 000127</th><td>Factura electrónica</td><td>Aprovado</td></tr><tr><th scope="row">DE 000128</th><td>Factura electrónica</td><td>Em consulta</td></tr><tr><th scope="row">DE 000129</th><td>Factura electrónica</td><td>Em preparo</td></tr></tbody>
+        <caption data-i18n="p.sifen.cap">Documentos electrónicos</caption>
+        <thead><tr><th scope="col" data-i18n="p.sifen.col0">Documento</th><th scope="col" data-i18n="p.sifen.col1">Tipo</th><th scope="col" data-i18n="p.sifen.col2">Respuesta</th></tr></thead>
+        <tbody><tr><th scope="row" data-i18n="p.sifen.r0.c0">001-011-0001122</th><td data-i18n="p.sifen.r0.c1">Factura electrónica</td><td data-i18n="p.sifen.r0.c2">Aprobado</td></tr><tr><th scope="row" data-i18n="p.sifen.r1.c0">001-011-0001121</th><td data-i18n="p.sifen.r1.c1">Factura electrónica</td><td data-i18n="p.sifen.r1.c2">Aprobado</td></tr><tr><th scope="row" data-i18n="p.sifen.r2.c0">001-012-0001925</th><td data-i18n="p.sifen.r2.c1">Factura electrónica</td><td data-i18n="p.sifen.r2.c2">Aprobado</td></tr></tbody>
       </table>
     </div>
       </div>
     </div>
   </section>
-  <section class="frame features" aria-labelledby="recursos-titulo"><h2 id="recursos-titulo">O que faz</h2><div class="feature-grid"><article><h3>Geração e assinatura</h3><p>Gere o XML do documento eletrônico e aplique a assinatura digital antes do envio.</p></article><article><h3>Envio e consulta</h3><p>Envie o documento ao SIFEN e consulte o retorno pelo painel ou pela API REST.</p></article><article><h3>PDF e operação multiempresa</h3><p>Gere o KUDE em PDF com QR Code e gerencie emissões de empresas diferentes.</p></article></div></section>
+  <section class="frame features" aria-labelledby="recursos-titulo"><h2 id="recursos-titulo" data-reveal data-i18n="detail.features">Qué hace</h2><div class="feature-grid"><article data-reveal style="--reveal-delay: 0ms"><h3 data-i18n="p.sifen.f0.t">Generación y firma digital</h3><p data-i18n="p.sifen.f0.d">Cargá el certificado digital (.p12/.pfx), generá el XML del documento y firmalo antes de transmitir.</p></article><article data-reveal style="--reveal-delay: 70ms"><h3 data-i18n="p.sifen.f1.t">Emisión y respuesta en tiempo real</h3><p data-i18n="p.sifen.f1.d">Emití facturas desde el panel ArteFact o API REST (X-API-Token / JWT) y seguí la aprobación al instante.</p></article><article data-reveal style="--reveal-delay: 140ms"><h3 data-i18n="p.sifen.f2.t">Multiempresa y timbrado</h3><p data-i18n="p.sifen.f2.d">Gestioná distintas empresas, RUCs, timbrados, establecimientos y descargá el KuDE en PDF con QR.</p></article></div></section>
+  <section class="api-explorer-section" aria-labelledby="api-explorer-titulo">
+      <div class="frame">
+        <div class="api-explorer-head">
+          <div>
+            <span class="section-eyebrow" data-i18n="sifen.api.eyebrow">SIFEN Client API v2.0.0 · OpenAPI 3.0</span>
+            <h2 id="api-explorer-titulo" data-i18n="sifen.api.title">Explorá los endpoints reales de ArteFact</h2>
+            <p data-i18n="sifen.api.sub">Documentación interactiva disponible en de.codeart.com.py/api-docs/ con autenticación por X-API-Token o JWT Bearer.</p>
+          </div>
+          <div class="api-auth-badges">
+            <span class="auth-chip">Header: X-API-Token</span>
+            <span class="auth-chip">Bearer JWT</span>
+            <a class="button" href="https://de.codeart.com.py/api-docs/" target="_blank" rel="noopener noreferrer"><span data-i18n="sifen.api.openDocs">Abrir Swagger UI completo</span> <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5h5v5M10 14 19 5M19 14v5H5V5h5"/></svg></a>
+          </div>
+        </div>
+        <div class="api-explorer-grid" data-api-explorer>
+          <div class="api-endpoints-list" role="tablist" aria-label="Endpoints de la API ArteFact"><button type="button" class="api-endpoint-btn" data-exp-btn="crear" aria-selected="true">
+          <span class="api-method">POST</span>
+          <span class="api-endpoint-path">/api/facturas</span>
+          <span class="api-endpoint-tag">Facturas</span>
+        </button><button type="button" class="api-endpoint-btn" data-exp-btn="enviar" aria-selected="false">
+          <span class="api-method">POST</span>
+          <span class="api-endpoint-path">/api/facturas/{id}/enviar</span>
+          <span class="api-endpoint-tag">SIFEN</span>
+        </button><button type="button" class="api-endpoint-btn" data-exp-btn="kude" aria-selected="false">
+          <span class="api-method is-get">GET</span>
+          <span class="api-endpoint-path">/api/facturas/{id}/kude</span>
+          <span class="api-endpoint-tag">KuDE PDF</span>
+        </button><button type="button" class="api-endpoint-btn" data-exp-btn="lote" aria-selected="false">
+          <span class="api-method">POST</span>
+          <span class="api-endpoint-path">/api/facturas/lote/enviar</span>
+          <span class="api-endpoint-tag">Lotes</span>
+        </button><button type="button" class="api-endpoint-btn" data-exp-btn="ruc" aria-selected="false">
+          <span class="api-method is-get">GET</span>
+          <span class="api-endpoint-path">/api/consultas/ruc/{ruc}</span>
+          <span class="api-endpoint-tag">Consultas</span>
+        </button><button type="button" class="api-endpoint-btn" data-exp-btn="evento" aria-selected="false">
+          <span class="api-method">POST</span>
+          <span class="api-endpoint-path">/api/eventos/cancelacion</span>
+          <span class="api-endpoint-tag">Eventos</span>
+        </button></div>
+          <div class="api-explorer-detail">
+            <div class="api-explorer-detail-head">
+              <strong data-exp-route>POST /api/facturas</strong>
+              <span class="auth-chip" data-exp-auth>X-API-Token | Bearer JWT</span>
+            </div>
+            <div class="api-explorer-detail-body">
+              <p class="api-explorer-desc" data-exp-desc></p>
+              <pre class="api-explorer-code" data-exp-code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="doc-types-section" aria-labelledby="doc-types-titulo">
+      <div class="frame">
+        <span class="section-eyebrow catalog-eyebrow" data-i18n="sifen.docs.eyebrow">Documentos y recursos DNIT / SIFEN</span>
+        <h2 id="doc-types-titulo" data-i18n="sifen.docs.title">Todo lo que la API ArteFact soporta en Paraguay</h2>
+        <div class="doc-types-grid"><article class="doc-type-card">
+          <span class="doc-type-code">FE</span>
+          <h3 data-i18n="sifen.doc.0.t">Factura Electrónica</h3>
+          <p data-i18n="sifen.doc.0.d">Documento fiscal estándar para operaciones comerciales B2B y B2C con IVA 5%, 10% o exenta.</p>
+        </article><article class="doc-type-card">
+          <span class="doc-type-code">NC</span>
+          <h3 data-i18n="sifen.doc.1.t">Nota de Crédito</h3>
+          <p data-i18n="sifen.doc.1.d">Anulación parcial o total, devoluciones y descuentos posteriores sobre facturas ya emitidas.</p>
+        </article><article class="doc-type-card">
+          <span class="doc-type-code">ND</span>
+          <h3 data-i18n="sifen.doc.2.t">Nota de Débito</h3>
+          <p data-i18n="sifen.doc.2.d">Recargos o cargos financieros adicionales vinculados a un documento electrónico.</p>
+        </article><article class="doc-type-card">
+          <span class="doc-type-code">AF</span>
+          <h3 data-i18n="sifen.doc.3.t">Autofactura</h3>
+          <p data-i18n="sifen.doc.3.d">Comprobante emitido por el comprador al adquirir bienes o servicios de no contribuyentes.</p>
+        </article><article class="doc-type-card">
+          <span class="doc-type-code">NR</span>
+          <h3 data-i18n="sifen.doc.4.t">Nota de Remisión</h3>
+          <p data-i18n="sifen.doc.4.d">Respaldo oficial para transporte y movimiento de mercaderías entre depósitos o clientes.</p>
+        </article><article class="doc-type-card">
+          <span class="doc-type-code">LOTES</span>
+          <h3 data-i18n="sifen.doc.5.t">Envío por Lote</h3>
+          <p data-i18n="sifen.doc.5.d">Transmisión asíncrona por lotes con protocolo de seguimiento y sincronización automática.</p>
+        </article><article class="doc-type-card">
+          <span class="doc-type-code">EVENTOS</span>
+          <h3 data-i18n="sifen.doc.6.t">Cancelación e Inutilización</h3>
+          <p data-i18n="sifen.doc.6.d">Gestión completa de eventos SIFEN para cancelar CDC aprobado o inutilizar rangos numéricos.</p>
+        </article><article class="doc-type-card">
+          <span class="doc-type-code">KUDE</span>
+          <h3 data-i18n="sifen.doc.7.t">KuDE PDF + QR Público</h3>
+          <p data-i18n="sifen.doc.7.d">Generación instantánea de representación gráfica en PDF y consulta pública por /public/kude/{cdc}.</p>
+        </article></div>
+      </div>
+    </section>
   <section class="demo" id="demonstracao" aria-labelledby="demo-titulo">
-    <div class="frame"><div class="section-heading"><h2 id="demo-titulo">Como funciona</h2><p>Da geração do documento à consulta do retorno e do PDF.</p></div>
-      <!-- Substituir imagem, capa e vídeo ilustrativos pelas mídias do produto. -->
-      <div class="demo-grid"><div><h3><a class="text-link" href="../assets/sifen-api.webp">Imagem do exemplo</a></h3><a class="gallery-image" href="../assets/sifen-api.webp"><img src="../assets/sifen-api.webp" alt="Exemplo de uma lista de documentos e seus estados de processamento." width="960" height="540" loading="lazy"></a></div>
-      <div><h3>Vídeo ilustrativo sem áudio</h3><video controls playsinline preload="none" poster="../assets/sifen-api-video.webp" aria-label="Da geração do documento à consulta do retorno e do PDF."><source src="../assets/sifen-api.mp4" type="video/mp4">Seu navegador pode <a href="../assets/sifen-api.mp4">baixar o vídeo</a>.</video></div></div>
-      <ol class="steps" aria-label="Etapas mostradas no vídeo"><li>O sistema de gestão envia os dados da venda.</li><li>A API gera, assina e transmite o XML.</li><li>A equipe consulta o retorno e baixa o KUDE.</li></ol>
+    <div class="frame"><div class="section-heading" data-reveal><h2 id="demo-titulo" data-i18n="detail.how">Cómo funciona</h2><p data-i18n="p.sifen.video">De la generación del documento a la consulta de respuesta y PDF.</p></div>
+      <div class="demo-grid"><div data-reveal><h3><a class="text-link" href="../assets/sifen-api.webp" data-i18n="detail.mainScreen">Pantalla principal del sistema</a></h3><a class="gallery-image" href="../assets/sifen-api.webp" data-lightbox-src="../assets/sifen-api.webp" data-lightbox-title="ArteFact · SIFEN API" data-lightbox-caption="Panel ArteFact mostrando facturas electrónicas aprobadas en tiempo real en SIFEN."><img src="../assets/sifen-api.webp" alt="Panel ArteFact mostrando facturas electrónicas aprobadas en tiempo real en SIFEN." width="1440" height="900" loading="lazy"></a></div>
+      <div data-reveal style="--reveal-delay: 90ms"><h3 data-i18n="detail.videoTitle">Video ilustrativo sin audio</h3><video controls playsinline preload="none" poster="../assets/sifen-api-video.webp" aria-label="De la generación del documento a la consulta de respuesta y PDF."><source src="../assets/sifen-api.mp4" type="video/mp4">Tu navegador puede <a href="../assets/sifen-api.mp4">descargar el video</a>.</video></div></div>
+      <div class="detail-screens" data-reveal>
+      <h3 data-i18n="detail.realScreens">Pantallas reales del sistema</h3>
+      <div class="detail-screens-grid"><button type="button" class="detail-screen-card" data-lightbox-src="../assets/sifen-api.webp" data-lightbox-title="Seguimiento de documentos aprobados en SIFEN" data-lightbox-caption="Mirá las últimas facturas emitidas con número oficial, cliente, fecha y sello verde de aprobación." data-lightbox-title-pt="Acompanhamento de documentos aprovados no SIFEN" data-lightbox-caption-pt="Veja as últimas faturas emitidas com número oficial, cliente, data e selo verde de aprovação.">
+          <img src="../assets/sifen-api.webp" alt="Seguimiento de documentos aprobados en SIFEN" width="1440" height="900" loading="lazy">
+          <div><strong data-i18n="cat.sifen.s0.title">Seguimiento de documentos aprobados en SIFEN</strong><span data-i18n="cat.sifen.s0.cap">Mirá las últimas facturas emitidas con número oficial, cliente, fecha y sello verde de aprobación.</span></div>
+        </button><button type="button" class="detail-screen-card" data-lightbox-src="../assets/sifen-api-2.webp" data-lightbox-title="Emisión guiada de documento electrónico" data-lightbox-caption="Elegí empresa, cliente, tipo de documento, numeración automática y agregá ítems con cálculo de subtotal e IVA." data-lightbox-title-pt="Emissão guiada de documento eletrônico" data-lightbox-caption-pt="Escolha empresa, cliente, tipo de documento, numeração automática e adicione itens com cálculo de subtotal e IVA.">
+          <img src="../assets/sifen-api-2.webp" alt="Emisión guiada de documento electrónico" width="1440" height="900" loading="lazy">
+          <div><strong data-i18n="cat.sifen.s1.title">Emisión guiada de documento electrónico</strong><span data-i18n="cat.sifen.s1.cap">Elegí empresa, cliente, tipo de documento, numeración automática y agregá ítems con cálculo de subtotal e IVA.</span></div>
+        </button><button type="button" class="detail-screen-card" data-lightbox-src="../assets/sifen-api-3.webp" data-lightbox-title="Registro fiscal y sucursales en un solo lugar" data-lightbox-caption="Configurá RUC, razón social, número y fecha de timbrado, actividad económica y establecimientos autorizados." data-lightbox-title-pt="Cadastro fiscal e filiais em um só lugar" data-lightbox-caption-pt="Configure RUC, razão social, número e data de timbrado, atividade econômica e estabelecimentos autorizados.">
+          <img src="../assets/sifen-api-3.webp" alt="Registro fiscal y sucursales en un solo lugar" width="1440" height="900" loading="lazy">
+          <div><strong data-i18n="cat.sifen.s2.title">Registro fiscal y sucursales en un solo lugar</strong><span data-i18n="cat.sifen.s2.cap">Configurá RUC, razón social, número y fecha de timbrado, actividad económica y establecimientos autorizados.</span></div>
+        </button></div>
+    </div>
+      <div class="steps-wrap" data-reveal>
+        <svg class="steps-rail" viewBox="0 0 900 24" preserveAspectRatio="none" aria-hidden="true">
+          <path class="steps-rail-track" d="M16 12 H884"/>
+          <path class="steps-rail-fill" pathLength="1" d="M16 12 H884"/>
+          <circle cx="16" cy="12" r="5" fill="#4d7c0f"/>
+          <circle cx="450" cy="12" r="5" fill="#4d7c0f"/>
+          <circle cx="884" cy="12" r="5" fill="#4d7c0f"/>
+        </svg>
+        <ol class="steps" aria-label="Etapas mostradas en el video"><li data-i18n="p.sifen.st0">La empresa configura RUC, timbrado y certificado en el panel.</li><li data-i18n="p.sifen.st1">El sistema envía los datos de la venta vía API REST o crea la factura en ArteFact.</li><li data-i18n="p.sifen.st2">La API firma, transmite a SIFEN y confirma la aprobación con KuDE.</li></ol>
+      </div>
     </div>
   </section>
-  <section class="frame related" aria-label="Outras soluções"><h2>Explore outras soluções</h2><nav aria-label="Outras soluções da Codeart"><a href="../pedido/index.html">Pedido</a> <span aria-hidden="true">·</span> <a href="../urutau-erp/index.html">Urutau ERP</a> <span aria-hidden="true">·</span> <a href="../vectorflow/index.html">VectorFlow</a></nav></section>
+  <section class="frame related" aria-label="Otras soluciones" data-reveal><h2 data-i18n="detail.related">Explorá otras soluciones</h2><nav aria-label="Otras soluciones de CodeArt"><a href="../pedido/index.html">Pedido</a> <span aria-hidden="true">·</span> <a href="../urutau-erp/index.html">Urutau ERP</a> <span aria-hidden="true">·</span> <a href="../vectorflow/index.html">VectorFlow</a></nav></section>
 </main>
-  <footer class="site-footer">
-    <div class="frame footer-inner">
-      <a class="wordmark" href="../index.html" aria-label="Codeart, início"><span class="brand-symbol" aria-hidden="true"><i></i><i></i></span>codeart<span class="brand-period">.</span></a>
-      <nav aria-label="Páginas das soluções"><a href="../pedido/index.html">Pedido</a><a href="../sifen-api/index.html" aria-current="page">SIFEN API</a><a href="../urutau-erp/index.html">Urutau ERP</a><a href="../vectorflow/index.html">VectorFlow</a></nav>
+  <footer class="site-footer closing">
+    <div class="frame wrap footer-inner">
+      <a class="wordmark" href="../index.html" aria-label="CodeArt"><svg class="brand-logo" viewBox="0 0 120 96" aria-hidden="true">
+      <path d="M40 16 L8 48 L40 80 L52 68 L32 48 L52 28 Z" fill="#ffffff"/>
+      <path d="M68 8 L36 88 L50 88 L82 8 Z" fill="#82d41a"/>
+      <path d="M84 16 L114 48 L84 80 L72 68 L92 48 L72 28 Z" fill="#ffffff"/>
+      <polygon points="82,40 90,48 82,56 74,48" fill="#82d41a"/>
+    </svg><span class="brand-text">CodeArt</span></a>
+      <nav aria-label="Soluciones CodeArt"><a href="../pedido/index.html">Pedido</a><a href="../sifen-api/index.html" aria-current="page">ArteFact · SIFEN API</a><a href="../urutau-erp/index.html">Urutau ERP</a><a href="../vectorflow/index.html">VectorFlow</a> <a href="../estado-sifen/index.html" data-i18n="nav.sifen">Estado de SIFEN</a></nav>
     </div>
   </footer>
+  <dialog class="lightbox" id="lightbox" aria-label="Vista ampliada de pantalla">
+    <div class="lightbox-head">
+      <div>
+        <strong data-lightbox-title></strong>
+        <p data-lightbox-caption></p>
+      </div>
+      <button type="button" class="lightbox-close" data-lightbox-close aria-label="Cerrar vista"><svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="lightbox-body" data-lightbox-body></div>
+  </dialog>
+  <script src="../assets/i18n.js?v=3" defer></script>
+  <script src="../assets/sifen-status.js?v=3" defer></script>
+  <script src="../assets/motion.js?v=5" defer></script>
 </body>
 </html>

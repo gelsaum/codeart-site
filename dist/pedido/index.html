@@ -1,60 +1,122 @@
 <!doctype html>
-<html lang="pt-BR" data-type="software" data-radius="soft" data-buttons="solid" data-motion="quiet">
+<html lang="es-PY" data-type="software" data-radius="soft" data-buttons="solid">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Cardápio digital e gestão de pedidos para restaurantes que atendem no salão, por delivery e para retirada.">
-  <meta name="theme-color" content="#eef0f3">
+  <meta name="description" content="Carta digital y gestión de pedidos para restaurantes que atienden en salón, por delivery y para retirar.">
+  <meta name="theme-color" content="#0a0d14">
   <meta name="page-type" content="software">
   <meta name="site-kind" content="software">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Pedido | Codeart">
-  <meta property="og:description" content="Cardápio digital e gestão de pedidos para restaurantes que atendem no salão, por delivery e para retirada.">
-  <title>Pedido | Codeart</title>
+  <meta property="og:title" content="Pedido | CodeArt">
+  <meta property="og:description" content="Carta digital y gestión de pedidos para restaurantes que atienden en salón, por delivery y para retirar.">
+  <title>Pedido | CodeArt</title>
   <link rel="icon" href="../assets/favicon.png" type="image/png">
-  <link rel="stylesheet" href="../assets/site.css?v=3">
+  <link rel="stylesheet" href="../assets/site.css?v=7">
+  <script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches){document.documentElement.classList.add('m-enter','has-motion');}</script>
 </head>
-<body>
-  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
-  <header class="site-header">
-    <div class="frame header-inner">
-      <a class="wordmark" href="../index.html" aria-label="Codeart, início"><span class="brand-symbol" aria-hidden="true"><i></i><i></i></span>codeart<span class="brand-period">.</span></a>
-      <nav aria-label="Menu principal"><a href="../index.html#solucoes">Soluções</a><a href="../index.html#sobre">Sobre a Codeart</a></nav>
+<body class="detail-page" data-page-key="pedido">
+  <header class="site-header nav">
+    <div class="frame wrap header-inner">
+      <a class="skip" href="#conteudo" data-i18n="skip">Ir al contenido</a>
+      <a class="wordmark" href="../index.html" aria-label="CodeArt"><svg class="brand-logo" viewBox="0 0 120 96" aria-hidden="true">
+      <path d="M40 16 L8 48 L40 80 L52 68 L32 48 L52 28 Z" fill="#ffffff"/>
+      <path d="M68 8 L36 88 L50 88 L82 8 Z" fill="#82d41a"/>
+      <path d="M84 16 L114 48 L84 80 L72 68 L92 48 L72 28 Z" fill="#ffffff"/>
+      <polygon points="82,40 90,48 82,56 74,48" fill="#82d41a"/>
+    </svg><span class="brand-text">CodeArt</span></a>
+      <nav aria-label="Menú principal">
+        <a href="../index.html#arquitetura" data-i18n="nav.arch">Arquitectura</a>
+        <a href="../index.html#solucoes" data-i18n="nav.solutions">Soluciones</a>
+        <a href="../index.html#catalogo" data-i18n="nav.catalog">Catálogo</a>
+        <a href="../index.html#sobre" data-i18n="nav.services">Servicios</a>
+      </nav>
+      <div class="header-controls">
+        <a class="sifen-pill" href="../estado-sifen/index.html" data-sifen-badge title="Estado de SIFEN">
+          <span class="sifen-dot is-fallback" aria-hidden="true"></span>
+          <span class="sifen-pill-label">Estado SIFEN</span>
+        </a>
+        <div class="lang-switch" role="group" aria-label="Idioma">
+          <button type="button" class="lang-btn" data-lang-btn="es" aria-pressed="true">ES</button>
+          <button type="button" class="lang-btn" data-lang-btn="pt" aria-pressed="false">PT</button>
+        </div>
+      </div>
     </div>
+    <div class="scroll-progress" aria-hidden="true"></div>
   </header>
   <main id="conteudo" class="product">
   <section class="product-hero" data-enter>
     <div class="frame">
-      <a class="back-link" href="../index.html#solucoes">Todas as soluções</a>
+      <a class="back-link" href="../index.html#catalogo" data-i18n="detail.back">Volver al catálogo</a>
       <div class="product-hero-inner">
-        <div><p class="product-name">Pedido</p><h1>Cardápio digital e pedidos para restaurantes</h1><p class="lede">Cardápio digital e gestão de pedidos para restaurantes que atendem no salão, por delivery e para retirada.</p><div class="hero-actions"><a class="button" href="#demonstracao">Ver demonstração</a></div></div>
-        <div class="product-preview app-frame" data-visual>
-      <div class="booking-caption"><span>Pedido</span><span>Demonstração ilustrativa</span></div>
+        <div class="hero-copy"><p class="product-name">Pedido</p><h1 data-i18n="p.pedido.headline">Carta digital y pedidos para restaurantes</h1><p class="lede" data-i18n="p.pedido.intro">Carta digital y gestión de pedidos para restaurantes que atienden en salón, por delivery y para retirar.</p><div class="hero-actions"><a class="button" href="https://demo-food.codeart.com.py/" target="_blank" rel="noopener noreferrer"><span data-i18n="p.pedido.demoLabel">Probar carta en vivo</span> <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5h5v5M10 14 19 5M19 14v5H5V5h5"/></svg></a><a class="text-link" href="#demonstracao" data-i18n="detail.demo.screens">Ver pantallas y demostración</a></div></div>
+        <div class="product-preview app-frame spotlight" data-visual>
+      <div class="booking-caption"><span>Pedido</span><span data-i18n="detail.preview.demo">Demostración ilustrativa</span></div>
       <table>
-        <caption>Painel de pedidos</caption>
-        <thead><tr><th scope="col">Origem</th><th scope="col">Item</th><th scope="col">Preparo</th></tr></thead>
-        <tbody><tr><th scope="row">Mesa 04</th><td>Pizza margherita</td><td>Em preparo</td></tr><tr><th scope="row">Delivery</th><td>Pizza calabresa</td><td>Aguardando</td></tr><tr><th scope="row">Retirada</th><td>Combo da casa</td><td>Pronto</td></tr></tbody>
+        <caption data-i18n="p.pedido.cap">Panel de pedidos</caption>
+        <thead><tr><th scope="col" data-i18n="p.pedido.col0">Origen</th><th scope="col" data-i18n="p.pedido.col1">Ítem</th><th scope="col" data-i18n="p.pedido.col2">Preparación</th></tr></thead>
+        <tbody><tr><th scope="row" data-i18n="p.pedido.r0.c0">Mesa 04</th><td data-i18n="p.pedido.r0.c1">Pizza Pepperoni</td><td data-i18n="p.pedido.r0.c2">En preparación</td></tr><tr><th scope="row" data-i18n="p.pedido.r1.c0">Delivery</th><td data-i18n="p.pedido.r1.c1">Combo Familiar</td><td data-i18n="p.pedido.r1.c2">Esperando</td></tr><tr><th scope="row" data-i18n="p.pedido.r2.c0">Retiro</th><td data-i18n="p.pedido.r2.c1">Mega Picada</td><td data-i18n="p.pedido.r2.c2">Listo</td></tr></tbody>
       </table>
     </div>
       </div>
     </div>
   </section>
-  <section class="frame features" aria-labelledby="recursos-titulo"><h2 id="recursos-titulo">O que faz</h2><div class="feature-grid"><article><h3>Cardápio digital</h3><p>Organize categorias, produtos, sabores e promoções para o cliente montar o pedido.</p></article><article><h3>Pedidos na mesa</h3><p>O cliente escaneia o QR da mesa para abrir o cardápio. A equipe também pode lançar pedidos pelo painel de garçom.</p></article><article><h3>Acompanhamento</h3><p>A equipe acompanha os pedidos por etapa de preparo e organiza os entregadores pelo painel.</p></article></div></section>
+  <section class="frame features" aria-labelledby="recursos-titulo"><h2 id="recursos-titulo" data-reveal data-i18n="detail.features">Qué hace</h2><div class="feature-grid"><article data-reveal style="--reveal-delay: 0ms"><h3 data-i18n="p.pedido.f0.t">Carta digital y promociones</h3><p data-i18n="p.pedido.f0.d">Organizá categorías, fotos, combos 2x1 y descuentos para que el cliente arme el pedido desde el celular.</p></article><article data-reveal style="--reveal-delay: 70ms"><h3 data-i18n="p.pedido.f1.t">Adicionales y pedidos en la mesa</h3><p data-i18n="p.pedido.f1.d">El cliente elige bordes o extras con cálculo automático desde el QR de la mesa o delivery.</p></article><article data-reveal style="--reveal-delay: 140ms"><h3 data-i18n="p.pedido.f2.t">Carrito y seguimiento</h3><p data-i18n="p.pedido.f2.d">Resumen claro con subtotal, envío gratis o tarifa y seguimiento del pedido hasta la entrega.</p></article></div></section>
+  
   <section class="demo" id="demonstracao" aria-labelledby="demo-titulo">
-    <div class="frame"><div class="section-heading"><h2 id="demo-titulo">Como funciona</h2><p>Do cardápio digital ao acompanhamento do preparo.</p></div>
-      <!-- Substituir imagem, capa e vídeo ilustrativos pelas mídias do produto. -->
-      <div class="demo-grid"><div><h3><a class="text-link" href="../assets/pedido.webp">Imagem do exemplo</a></h3><a class="gallery-image" href="../assets/pedido.webp"><img src="../assets/pedido.webp" alt="Exemplo de um painel com pedidos de mesa, delivery e retirada." width="960" height="540" loading="lazy"></a></div>
-      <div><h3>Vídeo ilustrativo sem áudio</h3><video controls playsinline preload="none" poster="../assets/pedido-video.webp" aria-label="Do cardápio digital ao acompanhamento do preparo."><source src="../assets/pedido.mp4" type="video/mp4">Seu navegador pode <a href="../assets/pedido.mp4">baixar o vídeo</a>.</video></div></div>
-      <ol class="steps" aria-label="Etapas mostradas no vídeo"><li>O cliente abre o cardápio pelo QR da mesa.</li><li>O pedido entra no painel da equipe.</li><li>A equipe acompanha o preparo e a entrega.</li></ol>
+    <div class="frame"><div class="section-heading" data-reveal><h2 id="demo-titulo" data-i18n="detail.how">Cómo funciona</h2><p data-i18n="p.pedido.video">De la carta digital al seguimiento de la preparación.</p></div>
+      <div class="demo-grid"><div data-reveal><h3><a class="text-link" href="../assets/pedido.webp" data-i18n="detail.mainScreen">Pantalla principal del sistema</a></h3><a class="gallery-image" href="../assets/pedido.webp" data-lightbox-src="../assets/pedido.webp" data-lightbox-title="Pedido" data-lightbox-caption="Pantalla inicial de la carta digital Pedido mostrando promociones y categorías."><img src="../assets/pedido.webp" alt="Pantalla inicial de la carta digital Pedido mostrando promociones y categorías." width="1440" height="900" loading="lazy"></a></div>
+      <div data-reveal style="--reveal-delay: 90ms"><h3 data-i18n="detail.videoTitle">Video ilustrativo sin audio</h3><video controls playsinline preload="none" poster="../assets/pedido-video.webp" aria-label="De la carta digital al seguimiento de la preparación."><source src="../assets/pedido.mp4" type="video/mp4">Tu navegador puede <a href="../assets/pedido.mp4">descargar el video</a>.</video></div></div>
+      <div class="detail-screens" data-reveal>
+      <h3 data-i18n="detail.realScreens">Pantallas reales del sistema</h3>
+      <div class="detail-screens-grid"><button type="button" class="detail-screen-card" data-lightbox-src="../assets/pedido.webp" data-lightbox-title="Carta visual organizada por categorías" data-lightbox-caption="El cliente navega entre Promociones, Pizzas, Hamburguesas, Picadas y Bebidas, viendo descuentos y combos apenas ingresa." data-lightbox-title-pt="Cardápio visual organizado por categorias" data-lightbox-caption-pt="O cliente navega entre Promoções, Pizzas, Hambúrgueres, Picadas e Bebidas, vendo descontos e combos logo na entrada.">
+          <img src="../assets/pedido.webp" alt="Carta visual organizada por categorías" width="1440" height="900" loading="lazy">
+          <div><strong data-i18n="cat.pedido.s0.title">Carta visual organizada por categorías</strong><span data-i18n="cat.pedido.s0.cap">El cliente navega entre Promociones, Pizzas, Hamburguesas, Picadas y Bebidas, viendo descuentos y combos apenas ingresa.</span></div>
+        </button><button type="button" class="detail-screen-card" data-lightbox-src="../assets/pedido-2.webp" data-lightbox-title="Personalización del plato con cálculo automático" data-lightbox-caption="Al tocar un ítem, el cliente elige opcionales como borde de queso o guarniciones, y el valor final se actualiza al instante." data-lightbox-title-pt="Personalização do prato com cálculo automático" data-lightbox-caption-pt="Ao tocar em um item, o cliente escolhe opcionais como borda de queijo ou acompanhamentos, e o valor final atualiza na hora.">
+          <img src="../assets/pedido-2.webp" alt="Personalización del plato con cálculo automático" width="1440" height="900" loading="lazy">
+          <div><strong data-i18n="cat.pedido.s1.title">Personalización del plato con cálculo automático</strong><span data-i18n="cat.pedido.s1.cap">Al tocar un ítem, el cliente elige opcionales como borde de queso o guarniciones, y el valor final se actualiza al instante.</span></div>
+        </button><button type="button" class="detail-screen-card" data-lightbox-src="../assets/pedido-3.webp" data-lightbox-title="Resumen transparente antes de confirmar" data-lightbox-caption="Muestra los ítems elegidos, ajuste de cantidad, costo de delivery y botón directo para finalizar el pedido." data-lightbox-title-pt="Resumo transparente antes de confirmar" data-lightbox-caption-pt="Mostra os itens escolhidos, ajuste de quantidade, taxa de entrega e botão direto para finalizar o pedido.">
+          <img src="../assets/pedido-3.webp" alt="Resumen transparente antes de confirmar" width="1440" height="900" loading="lazy">
+          <div><strong data-i18n="cat.pedido.s2.title">Resumen transparente antes de confirmar</strong><span data-i18n="cat.pedido.s2.cap">Muestra los ítems elegidos, ajuste de cantidad, costo de delivery y botón directo para finalizar el pedido.</span></div>
+        </button></div>
+    </div>
+      <div class="steps-wrap" data-reveal>
+        <svg class="steps-rail" viewBox="0 0 900 24" preserveAspectRatio="none" aria-hidden="true">
+          <path class="steps-rail-track" d="M16 12 H884"/>
+          <path class="steps-rail-fill" pathLength="1" d="M16 12 H884"/>
+          <circle cx="16" cy="12" r="5" fill="#4d7c0f"/>
+          <circle cx="450" cy="12" r="5" fill="#4d7c0f"/>
+          <circle cx="884" cy="12" r="5" fill="#4d7c0f"/>
+        </svg>
+        <ol class="steps" aria-label="Etapas mostradas en el video"><li data-i18n="p.pedido.st0">El cliente abre la carta desde el QR de la mesa o enlace.</li><li data-i18n="p.pedido.st1">Elige el plato, adicionales extras y confirma en el carrito.</li><li data-i18n="p.pedido.st2">El equipo sigue la preparación y entrega desde el panel.</li></ol>
+      </div>
     </div>
   </section>
-  <section class="frame related" aria-label="Outras soluções"><h2>Explore outras soluções</h2><nav aria-label="Outras soluções da Codeart"><a href="../sifen-api/index.html">SIFEN API</a> <span aria-hidden="true">·</span> <a href="../urutau-erp/index.html">Urutau ERP</a> <span aria-hidden="true">·</span> <a href="../vectorflow/index.html">VectorFlow</a></nav></section>
+  <section class="frame related" aria-label="Otras soluciones" data-reveal><h2 data-i18n="detail.related">Explorá otras soluciones</h2><nav aria-label="Otras soluciones de CodeArt"><a href="../sifen-api/index.html">ArteFact · SIFEN API</a> <span aria-hidden="true">·</span> <a href="../urutau-erp/index.html">Urutau ERP</a> <span aria-hidden="true">·</span> <a href="../vectorflow/index.html">VectorFlow</a></nav></section>
 </main>
-  <footer class="site-footer">
-    <div class="frame footer-inner">
-      <a class="wordmark" href="../index.html" aria-label="Codeart, início"><span class="brand-symbol" aria-hidden="true"><i></i><i></i></span>codeart<span class="brand-period">.</span></a>
-      <nav aria-label="Páginas das soluções"><a href="../pedido/index.html" aria-current="page">Pedido</a><a href="../sifen-api/index.html">SIFEN API</a><a href="../urutau-erp/index.html">Urutau ERP</a><a href="../vectorflow/index.html">VectorFlow</a></nav>
+  <footer class="site-footer closing">
+    <div class="frame wrap footer-inner">
+      <a class="wordmark" href="../index.html" aria-label="CodeArt"><svg class="brand-logo" viewBox="0 0 120 96" aria-hidden="true">
+      <path d="M40 16 L8 48 L40 80 L52 68 L32 48 L52 28 Z" fill="#ffffff"/>
+      <path d="M68 8 L36 88 L50 88 L82 8 Z" fill="#82d41a"/>
+      <path d="M84 16 L114 48 L84 80 L72 68 L92 48 L72 28 Z" fill="#ffffff"/>
+      <polygon points="82,40 90,48 82,56 74,48" fill="#82d41a"/>
+    </svg><span class="brand-text">CodeArt</span></a>
+      <nav aria-label="Soluciones CodeArt"><a href="../pedido/index.html" aria-current="page">Pedido</a><a href="../sifen-api/index.html">ArteFact · SIFEN API</a><a href="../urutau-erp/index.html">Urutau ERP</a><a href="../vectorflow/index.html">VectorFlow</a> <a href="../estado-sifen/index.html" data-i18n="nav.sifen">Estado de SIFEN</a></nav>
     </div>
   </footer>
+  <dialog class="lightbox" id="lightbox" aria-label="Vista ampliada de pantalla">
+    <div class="lightbox-head">
+      <div>
+        <strong data-lightbox-title></strong>
+        <p data-lightbox-caption></p>
+      </div>
+      <button type="button" class="lightbox-close" data-lightbox-close aria-label="Cerrar vista"><svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="lightbox-body" data-lightbox-body></div>
+  </dialog>
+  <script src="../assets/i18n.js?v=3" defer></script>
+  <script src="../assets/sifen-status.js?v=3" defer></script>
+  <script src="../assets/motion.js?v=5" defer></script>
 </body>
 </html>

@@ -1,2 +1,4 @@
 __pycache__/
 *.pyc
+sifen-status-history.json
+sifen-status-history.json.tmp
